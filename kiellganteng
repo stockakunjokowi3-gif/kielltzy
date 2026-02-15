@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ML Checker Clone</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #3b82f6;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 10px;
+      background: #334155;
+      border-radius: 5px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>ML Checker</h1>
+    <form id="checkForm">
+      <input type="text" id="userId" placeholder="Masukkan ID ML..." required>
+      <button type="submit">Check</button>
+    </form>
+
+    <div class="result" id="resultBox"></div>
+  </div>
+
+  <script>
+    document.getElementById("checkForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const userId = document.getElementById("userId").value;
+      const resultBox = document.getElementById("resultBox");
+
+      if(userId.length < 5){
+        resultBox.style.display = "block";
+        resultBox.innerHTML = "❌ ID tidak valid!";
+      } else {
+        resultBox.style.display = "block";
+        resultBox.innerHTML = "✅ ID " + userId + " berhasil dicek!";
+      }
+    });
+  </script>
+
+</body>
+</html>
